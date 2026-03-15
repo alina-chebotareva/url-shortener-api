@@ -77,7 +77,7 @@ def create_short_link(
         raise HTTPException(status_code=400, detail="Short code already exists")
 
     new_link = Link(
-        original_url=link.original_url,
+        original_url=str(link.original_url),
         short_code=short_code,
         expires_at=link.expires_at,
         user_id=current_user.id if current_user else None
@@ -178,7 +178,7 @@ def update_link(
     if link.user_id != current_user.id:
         raise HTTPException(status_code=403, detail="Not allowed")
 
-    link.original_url = link_update.original_url
+    link.original_url = str(link_update.original_url)
     db.commit()
 
     redis_client.delete(short_code)

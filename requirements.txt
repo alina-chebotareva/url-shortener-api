@@ -11,3 +11,8 @@ redis
 alembic
 shortuuid
 PyJWT
+pytest
+httpx
+pytest-mock
+coverage
+locust

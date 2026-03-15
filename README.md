@@ -115,3 +115,50 @@ GET /links/search
 - users - пользователи
 - links - активные ссылки
 - expired_links - история удаленных ссылок
+
+
+# Тестирование
+
+## Используемые инструменты
+
+pytest  
+httpx  
+pytest-mock  
+coverage  
+Locust
+
+
+## Запуск тестов
+
+```
+pytest
+````
+
+## Проверка покрытия
+
+```
+coverage run -m pytest tests
+coverage report
+coverage html
+```
+
+HTML-отчёт покрытия находится в:
+
+```
+htmlcov/index.html
+```
+
+## Нагрузочное тестирование
+
+```
+locust -f locustfile.py
+```
+
+Интерфейс Locust:
+
+```
+http://localhost:8089
+```
+
+
+
